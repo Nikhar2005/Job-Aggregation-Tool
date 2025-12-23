@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Aggregation Tool</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Job Aggregation Tool</h2>
+
+    <form method="POST" class="search-form">
+        {% csrf_token %} 
+        <input type="text" name="designation" placeholder="Designation">
+        <input type="text" name="location" placeholder="Location">
+        <button type="submit">Search Jobs</button>
+    </form>
+
+    {% if jobs %}
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Experience</th>
+            <th>Salary</th>
+            <th>Portal</th>
+            <th>Link</th>
+        </tr>
+
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.job_title }}</td>
+            <td>{{ job.company_name }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.experience_required }}</td>
+            <td>{{ job.salary }}</td>
+            <td>{{ job.job_portal }}</td>
+            <td><a href="{{ job.job_url }}" target="_blank">View</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p class="no-jobs">No jobs found. Please try a different search.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
